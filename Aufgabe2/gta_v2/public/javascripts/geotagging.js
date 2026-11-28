@@ -149,3 +149,10 @@ function updateLocation() {
 document.addEventListener("DOMContentLoaded", () => {
     updateLocation();
 });
+
+
+// Remove <img> and <span> element
+console.log(`Removing map <img> and <span> element...`);
+document.querySelector(".discovery__map img")?.remove();
+document.querySelector(".discovery__map span")?.remove();
+//console.log(`.discovery__map children: ${document.querySelector(".discovery__map")?.children.length}`);

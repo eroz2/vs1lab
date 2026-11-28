@@ -142,6 +142,10 @@ function updateLocation() {
     LocationHelper.findLocation((helper) => {
         const latitude = helper.latitude;
         const longitude = helper.longitude;
+
+        const mapManager = new MapManager();
+        mapManager.initMap(latitude, longitude);
+        mapManager.updateMarkers(latitude, longitude);
     });
 }
 

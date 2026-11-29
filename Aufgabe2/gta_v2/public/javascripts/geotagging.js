@@ -142,6 +142,12 @@ function updateLocation() {
     LocationHelper.findLocation((helper) => {
         const latitude = helper.latitude;
         const longitude = helper.longitude;
+
+        // Update form coordinates
+        document.getElementById("latitude").value = latitude;
+        document.getElementById("longitude").value = longitude;
+        document.getElementById("discoveryLatitude").value = latitude;
+        document.getElementById("discoveryLongitude").value = longitude;
     });
 }
 

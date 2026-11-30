@@ -147,9 +147,16 @@ function updateLocation() {
         mapManager.initMap(latitude, longitude);
         mapManager.updateMarkers(latitude, longitude);
     });
+
+    // Remove <img> and <span> element
+    console.log(`Removing map <img> and <span> element...`);
+    document.querySelector(".discovery__map img")?.remove();
+    document.querySelector(".discovery__map span")?.remove();
 }
 
 // Wait for the page to fully load its DOM content, then call updateLocation
 document.addEventListener("DOMContentLoaded", () => {
     updateLocation();
 });
+
+

@@ -31,6 +31,15 @@ const GeoTag = require('../models/geotag');
 // eslint-disable-next-line no-unused-vars
 const GeoTagStore = require('../models/geotag-store');
 
+const GeoTagExamples = require('../models/geotag-examples');
+
+const store = new GeoTagStore();
+const SEARCH_RADIUS = 5;
+/*
+GeoTagExamples.tagList.forEach(([name, latitude, longitude, hashtag]) => {
+    store.addGeoTag(new GeoTag(name, latitude, longitude, hashtag));
+});
+*/
 /**
  * Route '/' for HTTP 'GET' requests.
  * (https://expressjs.com/en/4x/api/application/#appget)
@@ -40,9 +49,12 @@ const GeoTagStore = require('../models/geotag-store');
  * As response, the ejs-template is rendered without geotag objects.
  */
 
-// TODO: extend the following route example if necessary
 router.get('/', (req, res) => {
-  res.render('index', { taglist: [] })
+    res.render('index', {
+        taglist: [],
+        latitude: '',
+        longitude: ''
+    });
 });
 
 /**
@@ -60,7 +72,26 @@ router.get('/', (req, res) => {
  * by radius around a given location.
  */
 
-// TODO: ... your code here ...
+router.post('/tagging', (req, res) => {
+    const name = req.body.name;
+    const latitude = Number(req.body.latitude);
+    const longitude = Number(req.body.longitude);
+    const hashtag = req.body.hashtag;
+
+    const tag = new GeoTag(name, latitude, longitude, hashtag);
+
+    store.addGeoTag(tag);
+
+    const taglist = store.getNearbyGeoTags(
+        latitude, longitude, SEARCH_RADIUS
+    );
+
+    res.render('index', {
+        taglist,
+        latitude,
+        longitude
+    });
+});
 
 /**
  * Route '/discovery' for HTTP 'POST' requests.
@@ -78,6 +109,28 @@ router.get('/', (req, res) => {
  * by radius and keyword.
  */
 
-// TODO: ... your code here ...
+router.post('/discovery', (req, res) => {
+    const latitude = Number(req.body.latitude);
+    const longitude = Number(req.body.longitude);
+    const keyword = req.body.searchterm || '';
+
+    let taglist;
+
+    if (keyword.trim() === '') {
+        taglist = store.getNearbyGeoTags(
+            latitude, longitude, SEARCH_RADIUS
+        );
+    } else {
+        taglist = store.searchNearbyGeoTags(
+            latitude, longitude, keyword.trim(), SEARCH_RADIUS
+        );
+    }
+
+    res.render('index', {
+        taglist,
+        latitude,
+        longitude
+    });
+});
 
 module.exports = router;

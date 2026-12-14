@@ -35,11 +35,7 @@ const GeoTagExamples = require('../models/geotag-examples');
 
 const store = new GeoTagStore();
 const SEARCH_RADIUS = 5;
-/*
-GeoTagExamples.tagList.forEach(([name, latitude, longitude, hashtag]) => {
-    store.addGeoTag(new GeoTag(name, latitude, longitude, hashtag));
-});
-*/
+GeoTagExamples.populateStore(store);
 /**
  * Route '/' for HTTP 'GET' requests.
  * (https://expressjs.com/en/4x/api/application/#appget)

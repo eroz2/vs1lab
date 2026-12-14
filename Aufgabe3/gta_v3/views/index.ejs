@@ -36,10 +36,10 @@
                 <fieldset>
                     <legend>Add a new Geotag</legend>
                     <label for="latitude">Latitude</label>
-                    <input id="latitude" name="latitude" type="text" value="49.01379" readonly />
+                    <input id="latitude" name="latitude" type="text" value="<%= latitude %>" readonly />
 
                     <label for="longitude">Longitude</label>
-                    <input id="longitude" name="longitude" type="text" value="8.404435" readonly />
+                    <input id="longitude" name="longitude" type="text" value="<%= longitude %>" readonly />
 
                     <label for="name">Name</label>
                     <input id="name" name="name" type="text" placeholder="e.g. Castle" required maxlength="10" pattern="\p{L}{1,10}" />
@@ -65,9 +65,9 @@
                     <label for="discoverySearchterm">Search term or keywords:</label>
                     <input type="search" id="discoverySearchterm" name="searchterm" placeholder="e.g. #sight">
 
-                    <input type="hidden" id="discoveryLatitude" name="latitude" value="49.01379">
+                    <input type="hidden" id="discoveryLatitude" name="latitude" value="<%= latitude %>">
 
-                    <input type="hidden" id="discoveryLongitude" name="longitude" value="8.404435">
+                    <input type="hidden" id="discoveryLongitude" name="longitude" value="<%= longitude %>">
 
                     <button type="submit">Search</button>
                 </fieldset>
@@ -83,7 +83,7 @@
                     </ul>
                 </div>
 
-                <div id="map" class="discovery__map col-6">
+                <div id="map" class="discovery__map col-6" data-tags="<%= JSON.stringify(taglist) %>">
                     <img src="./images/mapview.jpg" alt="a map with locations" id="mapView" />
                     <span>Result map</span>
                 </div>
